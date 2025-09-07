@@ -1,0 +1,128 @@
+/* base */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  background-color: #F4A460;
+  color: #222222;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* imagem nos cantos por baixo da cor */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('imagens/Fundo-site.jpg') no-repeat right / cover;
+  opacity: 1; /* ajusta transparência */
+  pointer-events: none;
+  /* máscara: esconde o centro, mostra apenas cantos */
+  -webkit-mask-image: radial-gradient(circle at center, transparent 55%, black 100%);
+  mask-image: radial-gradient(circle at center, transparent 55%, black 100%);
+  mix-blend-mode: normal;
+  z-index: 0;
+  text-align: center;
+}
+
+/* container principal */
+main {
+  max-width: 10000px auto;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  color: #222222;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  position: relative;
+  z-index: 1; /* acima da camada de fundo */
+  background: rgba(255, 255, 255, 0.8); /* fundo branco semi-transparente */
+  text-align: center;
+}
+
+/* cabeçalho */
+header {
+  width: 100%;
+  padding: 20px 0 10px 0;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.7);
+  text-align: center;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+/* textos das seções */
+section p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 0;
+  text-align: center;
+}
+
+/* destaque do pacote */
+.pacote {
+  margin: 0;
+  text-align: center;
+}
+
+.pacote-title {
+  font-size: 2.2rem;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.pacote-info {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #c28f17;
+  margin: 0;
+  text-align: center;
+}
+
+/* inscrição */
+.inscricao p {
+  font-size: 1.2rem;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.botao {
+  display: inline-block;
+  background-color: #c28f17;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.botao:hover {
+  background-color: #a6730f;
+  text-align: center;
+}

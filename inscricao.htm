@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inscrição França Chess</title>
+  <link rel="stylesheet" href="estilo-do-site.css" />
+  <link rel="icon" type="image/png" href="imagens/foto para site.png" />
+  <style>
+    #mensagem {
+      max-width: 400px;
+      margin: 15px auto 0;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      color: #fff;
+      background-color: #4caf5080;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease;
+    }
+    #mensagem.error { background-color: #e5393580; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: auto;
+      gap: 15px;
+    }
+    input, select {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1.5px solid #888;
+      font-size: 1rem;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover { background-color: #357a38; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>França Chess - Inscrição</h1>
+  </header>
+
+  <main>
+    <!-- novalidate para garantir que o submit dispare e a gente valide via JS -->
+    <form id="inscricaoForm" novalidate>
+      <input id="nome" type="text" name="nome" placeholder="Seu nome completo" required />
+      <input id="email" type="email" name="email" placeholder="Seu e-mail" required />
+      <input id="telefone" type="tel" name="telefone" placeholder="Seu telefone" required />
+      <input id="nascimento" type="date" name="nascimento" placeholder="Data de nascimento" required />
+      <select id="nivel" name="nivel" required>
+        <option value="" disabled selected>Selecione seu nível</option>
+        <option value="Iniciante">Iniciante</option>
+        <option value="Intermediário">Intermediário</option>
+        <option value="Avançado">Avançado</option>
+      </select>
+      <input type="submit" value="Finalizar inscrição" />
+    </form>
+    <div id="mensagem"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mensagemEl = document.getElementById('mensagem');
+      const form = document.getElementById('inscricaoForm');
+      const nascInput = document.getElementById('nascimento');
+
+      function mostrarMensagem(texto, erro = false) {
+        if (mensagemEl) {
+          mensagemEl.textContent = texto;
+          mensagemEl.classList.toggle('error', erro);
+        }
+        if (erro) console.error('FRANÇA CHESS - ERRO: ' + texto);
+        else console.log('FRANÇA CHESS - INFO: ' + texto);
+      }
+
+      // checagem de segurança: elementos obrigatórios existem?
+      if (!form) {
+        mostrarMensagem('Formulário não encontrado (id="inscricaoForm"). Verifique o HTML.', true);
+        return;
+      }
+      if (!nascInput) {
+        mostrarMensagem('Campo de nascimento não encontrado (id="nascimento").', true);
+        return;
+      }
+
+      // define o max da data de nascimento como hoje (formato YYYY-MM-DD)
+      const hoje = new Date().toISOString().slice(0, 10);
+      nascInput.setAttribute('max', hoje);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        try {
+          const nome = document.getElementById('nome')?.value.trim() || '';
+          const email = document.getElementById('email')?.value.trim() || '';
+          const telefone = document.getElementById('telefone')?.value.trim() || '';
+          const nascimento = document.getElementById('nascimento')?.value || '';
+          const nivel = document.getElementById('nivel')?.value || '';
+
+          if (!nome || !email || !telefone || !nascimento || !nivel) {
+            mostrarMensagem('Por favor, preencha todos os campos.', true);
+            return;
+          }
+
+          const chave = 'inscricoes';
+          const inscricoes = JSON.parse(localStorage.getItem(chave) || '[]');
+
+          inscricoes.push({
+            nome,
+            email,
+            telefone,
+            nascimento,
+            nivel,
+            data: new Date().toISOString(),
+            pago: false
+          });
+
+          localStorage.setItem(chave, JSON.stringify(inscricoes));
+
+          mostrarMensagem('Inscrição realizada com sucesso! Redirecionando para pagamento...');
+          form.reset();
+
+          setTimeout(() => {
+            // ajuste o caminho se necessário
+            window.location.assign('pagamento.html');
+          }, 1200);
+
+        } catch (err) {
+          mostrarMensagem('Ocorreu um erro: ' + (err && err.message ? err.message : err), true);
+          console.error(err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
